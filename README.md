@@ -57,7 +57,7 @@ coworking-booking-system/
 | Name | Role |
 |---|---|
 | Hughchie | Team Lead |
-| *(add members)* | *(add roles)* |
+| juliusly | ? |
 
 ## Business Rules
 
