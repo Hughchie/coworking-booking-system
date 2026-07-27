@@ -1,0 +1,169 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Accelerate Integrated Solutions - Co-working Shell</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e8e8e8",
+                        "primary-container": "#1b3a6b",
+                        "inverse-primary": "#acc7ff",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary-container": "#642f00",
+                        "secondary-fixed-dim": "#ffb786",
+                        "surface-container-low": "#f3f3f3",
+                        "status-error": "#D32F2F",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "border-subtle": "#E0E0E0",
+                        "surface-container": "#eeeeee",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary": "#964900",
+                        "tertiary": "#3c1e00",
+                        "background": "#f9f9f9",
+                        "tertiary-container": "#5b3000",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary-fixed": "#311400",
+                        "primary-fixed-dim": "#acc7ff",
+                        "on-background": "#1a1c1c",
+                        "on-tertiary-fixed-variant": "#693c0a",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9f9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed": "#001a40",
+                        "outline": "#747780",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#723600",
+                        "primary": "#002452",
+                        "surface-tint": "#425e91",
+                        "tertiary-fixed-dim": "#fcb87d",
+                        "on-primary-fixed-variant": "#294678",
+                        "on-tertiary-fixed": "#2e1500",
+                        "primary-fixed": "#d7e2ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdcc6",
+                        "secondary-container": "#ff8927",
+                        "tertiary-fixed": "#ffdcc1",
+                        "outline-variant": "#c4c6d0",
+                        "on-surface-variant": "#44474f",
+                        "inverse-surface": "#2f3131",
+                        "on-tertiary-container": "#d7985f",
+                        "surface-white": "#FFFFFF",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-dim": "#dadada",
+                        "on-surface": "#1a1c1c",
+                        "text-main": "#333333",
+                        "on-primary-container": "#89a5dd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "200px",
+                        "gap-edge": "16px",
+                        "button-min-width": "120px",
+                        "gap-component": "8px",
+                        "button-min-height": "35px",
+                        "margin-standard": "20px"
+                    },
+                    "fontFamily": {
+                        "display-header": ["Hanken Grotesk"],
+                        "table-data": ["Hanken Grotesk"],
+                        "status-label": ["Hanken Grotesk"],
+                        "label-standard": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-header": ["18pt", { "lineHeight": "24pt", "fontWeight": "700" }],
+                        "table-data": ["12pt", { "lineHeight": "16pt", "fontWeight": "400" }],
+                        "status-label": ["12pt", { "lineHeight": "16pt", "fontWeight": "600" }],
+                        "label-standard": ["13pt", { "lineHeight": "18pt", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background h-screen overflow-hidden flex flex-col font-table-data">
+<!-- TopNavBar -->
+<header class="bg-primary-container text-on-primary font-display-header text-display-header docked full-width top-0 flex justify-between items-center w-full px-margin-standard h-[60px] z-20 absolute shrink-0">
+<div class="flex items-center gap-component"><div class="w-8 h-8 bg-secondary rounded flex items-center justify-center mr-2"><span class="material-symbols-outlined text-on-secondary" style="font-size: 20px;">rocket_launch</span></div>
+<span class="text-display-header font-display-header font-bold text-on-primary tracking-tight">Accelerate Integrated Solutions</span>
+</div>
+
+</header>
+<div class="flex h-full pt-[60px]">
+<!-- SideNavBar -->
+<nav class="bg-primary-container text-on-primary font-label-standard text-label-standard docked left-0 h-full w-sidebar-width shrink-0 overflow-y-auto flex flex-col border-r border-primary z-10 relative">
+<div class="p-margin-standard mb-4 flex flex-col gap-1 border-surface-white/10">
+<span class="text-label-standard font-bold text-secondary" style="color: rgb(245, 130, 31);">Management Console</span>
+
+</div>
+<div class="flex flex-col gap-1">
+<!-- Clients - Inactive -->
+<a class="flex items-center gap-4 text-on-primary p-3 mx-2 rounded hover:bg-primary transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="">Clients</span>
+</a>
+<!-- Rooms - Inactive -->
+<a class="flex items-center gap-4 text-on-primary p-3 mx-2 rounded hover:bg-primary transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">meeting_room</span>
+<span class="">Rooms</span>
+</a>
+<!-- New Booking - Active (assuming this is an empty shell for a primary action, defaulting to one for visualization if needed, but per rules maybe none active if pure shell. Let's make none strictly 'active' as it's an empty shell, but the prompt says 'shell for the system'. I will apply active to Dashboard/Home if it existed, but JSON has Clients, Rooms, New Booking, Bookings, Wi-Fi Access, Reports. Let's make Clients active as a default starting point for a management console) -->
+<a class="flex items-center gap-4 bg-secondary-container text-on-secondary-container border-l-4 border-secondary p-3 ml-0 mr-2 rounded-r transition-all duration-150 ease-in-out cursor-pointer active:opacity-80 font-bold" href="#" style="background-color: rgb(245, 130, 31); border-color: rgb(245, 130, 31); color: white;">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="">Clients</span>
+</a>
+<!-- Bookings - Inactive -->
+<a class="flex items-center gap-4 text-on-primary p-3 mx-2 rounded hover:bg-primary transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="">Bookings</span>
+</a>
+<!-- Wi-Fi Access - Inactive -->
+<a class="flex items-center gap-4 text-on-primary p-3 mx-2 rounded hover:bg-primary transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">wifi</span>
+<span class="">Wi-Fi Access</span>
+</a>
+<!-- Reports - Inactive -->
+<a class="flex items-center gap-4 text-on-primary p-3 mx-2 rounded hover:bg-primary transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="">Reports</span>
+</a>
+</div>
+<div class="mt-auto p-margin-standard">
+<!-- Bottom spacing element if needed -->
+</div>
+</nav>
+<!-- Main Content Canvas (Empty per instructions) -->
+<main class="flex-1 bg-background relative overflow-y-auto">
+<!-- Content would go here -->
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container text-on-surface font-status-label text-status-label docked full-width bottom-0 border-t border-border-subtle fixed bottom-0 right-0 left-sidebar-width flex justify-between items-center px-margin-standard h-button-min-height z-20">
+<div class="text-on-surface-variant">
+<span class="">© Accelerate Integrated Solutions</span>
+</div>
+<div class="flex gap-gap-edge text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">System Status: Operational</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+</footer>
+
+
+</body></html>
