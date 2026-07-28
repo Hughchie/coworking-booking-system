@@ -1,6 +1,7 @@
 package com.accelerate.coworking;
 
 import com.accelerate.coworking.panels.SidebarPanel;
+import com.accelerate.coworking.panels.FooterPanel;
 import com.accelerate.coworking.panels.LoginPanel;
 import com.accelerate.coworking.panels.HomePanel;
 import com.accelerate.coworking.panels.ClientPanel;
@@ -23,6 +24,7 @@ public class MainJframe extends JFrame {
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel contentPanel = new JPanel(cardLayout);
     private final SidebarPanel sidebarPanel1 = new SidebarPanel();
+    private final FooterPanel footerPanel1 = new FooterPanel();
 
     // ----- Panel instances (created once, reused across navigation) -----
     private final LoginPanel loginPanel;
@@ -61,7 +63,18 @@ public class MainJframe extends JFrame {
 
         setLayout(new BorderLayout());
         add(sidebarPanel1, BorderLayout.WEST);
-        add(contentPanel, BorderLayout.CENTER);
+
+        // The footer (per code.html mockup) is `position: fixed; left:
+        // sidebar-width` — it spans from the sidebar's right edge to the
+        // window's right edge, NOT the full window width. Wrapping
+        // contentPanel + footerPanel1 together and docking that combo in
+        // CENTER (next to the WEST sidebar) reproduces that: the footer
+        // only stretches across the area beside the sidebar, and the
+        // sidebar remains full height, unaffected by the footer's height.
+        JPanel rightSide = new JPanel(new BorderLayout());
+        rightSide.add(contentPanel, BorderLayout.CENTER);
+        rightSide.add(footerPanel1, BorderLayout.SOUTH);
+        add(rightSide, BorderLayout.CENTER);
 
         // Sidebar is hidden until login succeeds (FR-2, FR-5 on SidebarPanel)
         sidebarPanel1.setVisible(true);
