@@ -1,0 +1,377 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Client Management - Accelerate Integrated Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar to mimic FlatLaf desktop experience */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c4c6d0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #747780;
+        }
+        /* Fixed size for buttons per spec */
+        .btn-fixed {
+            width: 120px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#2f3131",
+                      "on-secondary-fixed-variant": "#723600",
+                      "tertiary": "#3c1e00",
+                      "secondary-fixed": "#ffdcc6",
+                      "on-tertiary-fixed": "#2e1500",
+                      "outline": "#747780",
+                      "tertiary-fixed-dim": "#fcb87d",
+                      "primary": "#002452",
+                      "primary-fixed-dim": "#acc7ff",
+                      "surface-container": "#eeeeee",
+                      "on-secondary-container": "#642f00",
+                      "error": "#ba1a1a",
+                      "on-secondary": "#ffffff",
+                      "secondary": "#964900",
+                      "on-surface-variant": "#44474f",
+                      "tertiary-fixed": "#ffdcc1",
+                      "primary-container": "#1b3a6b",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e2e2e2",
+                      "on-primary-fixed-variant": "#294678",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#311400",
+                      "surface-white": "#FFFFFF",
+                      "on-primary-container": "#89a5dd",
+                      "tertiary-container": "#5b3000",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#f1f1f1",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#f9f9f9",
+                      "secondary-fixed-dim": "#ffb786",
+                      "background": "#f9f9f9",
+                      "surface-container-low": "#f3f3f3",
+                      "surface-dim": "#dadada",
+                      "surface-container-high": "#e8e8e8",
+                      "on-primary-fixed": "#001a40",
+                      "surface-container-highest": "#e2e2e2",
+                      "outline-variant": "#c4c6d0",
+                      "inverse-primary": "#acc7ff",
+                      "border-subtle": "#E0E0E0",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#ff8927",
+                      "primary-fixed": "#d7e2ff",
+                      "on-error": "#ffffff",
+                      "surface": "#f9f9f9",
+                      "on-tertiary-fixed-variant": "#693c0a",
+                      "on-surface": "#1a1c1c",
+                      "on-tertiary-container": "#d7985f",
+                      "surface-tint": "#425e91",
+                      "status-error": "#FF0000",
+                      "on-background": "#1a1c1c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "edge-gap": "16px",
+                      "button-height": "35px",
+                      "button-width": "120px",
+                      "inner-margin": "20px",
+                      "component-gap": "8px"
+              },
+              "fontFamily": {
+                      "table-content": ["Segoe UI"],
+                      "status-caption": ["Segoe UI"],
+                      "panel-title": ["Segoe UI"],
+                      "field-label": ["Segoe UI"]
+              },
+              "fontSize": {
+                      "table-content": ["12pt", {"lineHeight": "16pt", "fontWeight": "400"}],
+                      "status-caption": ["12pt", {"lineHeight": "16pt", "fontWeight": "400"}],
+                      "panel-title": ["18pt", {"lineHeight": "24pt", "fontWeight": "700"}],
+                      "field-label": ["13pt", {"lineHeight": "18pt", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-table-content h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden bg-background">
+<!-- pnlHeader -->
+<div class="flex justify-between items-center px-inner-margin py-4 border-b border-outline-variant/30">
+<h1 class="font-panel-title text-panel-title text-primary-container">Client Management</h1>
+<!-- Search Bar (Top of Content) -->
+<div class="flex items-center gap-component-gap">
+<input class="w-80 h-[35px] border-outline-variant rounded-lg font-field-label text-sm focus:ring-1 focus:ring-secondary-container" id="txtSearch" placeholder="Filter by name, company, or ID..." type="text">
+<button class="btn-fixed bg-primary-container text-white font-bold rounded-lg hover:bg-primary transition-colors flex items-center gap-2" id="btnSearch">
+<span class="material-symbols-outlined text-sm">search</span>
+                        Search
+                    </button>
+</div>
+</div>
+<!-- Content Container -->
+<div class="flex-1 flex gap-inner-margin p-inner-margin overflow-hidden">
+<!-- Left Column: Registration Form -->
+<section class="w-[350px] flex flex-col space-y-4 shrink-0 overflow-y-auto pr-2">
+<div class="flex items-center gap-2 border-b border-secondary-container pb-2 mb-2">
+<span class="material-symbols-outlined text-secondary-container">person_add</span>
+<h2 class="font-field-label text-field-label font-bold text-on-surface">Client Details</h2>
+</div>
+<div class="space-y-3">
+<div class="flex flex-col gap-1">
+<label class="font-field-label text-field-label text-on-surface-variant">First Name</label>
+<input class="w-full border-outline-variant rounded-lg p-2 text-sm focus:border-secondary-container focus:ring-1 focus:ring-secondary-container" id="txtFirstName" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-field-label text-field-label text-on-surface-variant">Last Name</label>
+<input class="w-full border-outline-variant rounded-lg p-2 text-sm focus:border-secondary-container focus:ring-1 focus:ring-secondary-container" id="txtLastName" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-field-label text-field-label text-on-surface-variant">Contact Number</label>
+<input class="w-full border-outline-variant rounded-lg p-2 text-sm focus:border-secondary-container focus:ring-1 focus:ring-secondary-container" id="txtContactNumber" type="tel">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-field-label text-field-label text-on-surface-variant">Email Address</label>
+<input class="w-full border-outline-variant rounded-lg p-2 text-sm focus:border-secondary-container focus:ring-1 focus:ring-secondary-container" id="txtEmail" type="email">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-field-label text-field-label text-on-surface-variant">Company</label>
+<input class="w-full border-outline-variant rounded-lg p-2 text-sm focus:border-secondary-container focus:ring-1 focus:ring-secondary-container" id="txtCompany" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-field-label text-field-label text-on-surface-variant">Status</label>
+<select class="w-full border-outline-variant rounded-lg p-2 text-sm focus:border-secondary-container focus:ring-1 focus:ring-secondary-container" id="cboStatus">
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-field-label text-field-label text-on-surface-variant">Mailing Address</label>
+<textarea class="w-full border-outline-variant rounded-lg p-2 text-sm focus:border-secondary-container focus:ring-1 focus:ring-secondary-container resize-none" id="txtAddress" rows="3"></textarea>
+</div>
+</div>
+<div class="mt-4 p-4 bg-surface-container-low rounded-lg border border-outline-variant/30 flex flex-col items-center justify-center text-center">
+<div class="w-20 h-20 rounded-full mb-3 bg-white border-2 border-dashed border-outline-variant flex items-center justify-center text-outline-variant">
+<span class="material-symbols-outlined text-3xl">add_a_photo</span>
+</div>
+<span class="text-xs text-on-surface-variant">Client Identification Photo</span>
+</div>
+</section>
+<!-- Right Column: Tables -->
+<section class="flex-1 flex flex-col gap-inner-margin overflow-hidden">
+<!-- Main Client Table (tblClients) -->
+<div class="flex-1 flex flex-col min-h-0 bg-white border border-outline-variant rounded-lg shadow-sm">
+<div class="bg-surface-container-high px-4 py-2 border-b border-outline-variant flex justify-between items-center">
+<span class="font-bold text-primary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">list_alt</span>
+                                Master Client Registry
+                            </span>
+<span class="text-xs text-on-surface-variant">Showing 24 of 1,240 records</span>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse" id="tblClients">
+<thead class="bg-surface-container sticky top-0 z-10 border-b border-outline-variant">
+<tr class="text-xs uppercase tracking-wider text-on-surface-variant">
+<th class="px-4 py-3 font-semibold">Client ID</th>
+<th class="px-4 py-3 font-semibold">Full Name</th>
+<th class="px-4 py-3 font-semibold">Contact</th>
+<th class="px-4 py-3 font-semibold">Email</th>
+<th class="px-4 py-3 font-semibold">Company</th>
+<th class="px-4 py-3 font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="font-table-content text-table-content divide-y divide-surface-variant">
+<tr class="hover:bg-primary-fixed/20 cursor-pointer transition-colors bg-white">
+<td class="px-4 py-3 font-mono text-primary-container font-bold">ACC-0941</td>
+<td class="px-4 py-3">Marcus Sterling</td>
+<td class="px-4 py-3">+1 555-0123</td>
+<td class="px-4 py-3">m.sterling@lumina.io</td>
+<td class="px-4 py-3">Lumina Systems</td>
+<td class="px-4 py-3">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10pt] font-bold">Active</span>
+</td>
+</tr>
+<tr class="hover:bg-primary-fixed/20 cursor-pointer transition-colors bg-surface-container-lowest">
+<td class="px-4 py-3 font-mono text-primary-container font-bold">ACC-0822</td>
+<td class="px-4 py-3">Elena Rodriguez</td>
+<td class="px-4 py-3">+1 555-7821</td>
+<td class="px-4 py-3">elena@vortex-corp.net</td>
+<td class="px-4 py-3">Vortex Dynamics</td>
+<td class="px-4 py-3">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10pt] font-bold">Active</span>
+</td>
+</tr>
+<tr class="hover:bg-primary-fixed/20 cursor-pointer transition-colors bg-white">
+<td class="px-4 py-3 font-mono text-primary-container font-bold">ACC-0731</td>
+<td class="px-4 py-3">Sarah Jenkins</td>
+<td class="px-4 py-3">+1 555-4421</td>
+<td class="px-4 py-3">sarah.j@freelance.com</td>
+<td class="px-4 py-3">Individual</td>
+<td class="px-4 py-3">
+<span class="px-2 py-0.5 rounded-full bg-surface-dim text-on-surface-variant text-[10pt] font-bold">Inactive</span>
+</td>
+</tr>
+<tr class="hover:bg-primary-fixed/20 cursor-pointer transition-colors bg-surface-container-lowest">
+<td class="px-4 py-3 font-mono text-primary-container font-bold">ACC-1015</td>
+<td class="px-4 py-3">David Chen</td>
+<td class="px-4 py-3">+1 555-8890</td>
+<td class="px-4 py-3">dchen@quantumscale.tech</td>
+<td class="px-4 py-3">Quantum Scale</td>
+<td class="px-4 py-3">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10pt] font-bold">Active</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Booking History Table (tblBookingHistory) -->
+<div class="h-[250px] flex flex-col bg-white border border-outline-variant rounded-lg shadow-sm">
+<div class="bg-surface-container-high px-4 py-2 border-b border-outline-variant flex justify-between items-center">
+<span class="font-bold text-primary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">history</span>
+                                Booking History: <span class="text-secondary font-bold">Marcus Sterling</span>
+</span>
+<div class="flex gap-2">
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                                    Upcoming
+                                </span>
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                    Completed
+                                </span>
+</div>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse" id="tblBookingHistory">
+<thead class="bg-surface-container-low sticky top-0 z-10 border-b border-outline-variant">
+<tr class="text-xs text-on-surface-variant">
+<th class="px-4 py-2 font-semibold">Booking ID</th>
+<th class="px-4 py-2 font-semibold">Date</th>
+<th class="px-4 py-2 font-semibold">Resource</th>
+<th class="px-4 py-2 font-semibold">Duration</th>
+<th class="px-4 py-2 font-semibold">Amount</th>
+<th class="px-4 py-2 font-semibold">Status</th>
+</tr>
+</thead>
+<tbody class="font-table-content text-table-content divide-y divide-surface-variant">
+<tr class="bg-secondary-container/5">
+<td class="px-4 py-2 font-mono text-xs">BOK-29381</td>
+<td class="px-4 py-2">Oct 24, 2024</td>
+<td class="px-4 py-2">Conference Room</td>
+<td class="px-4 py-2">2 Hours</td>
+<td class="px-4 py-2">$120.00</td>
+<td class="px-4 py-2"><span class="text-secondary font-bold">Confirmed</span></td>
+</tr>
+<tr>
+<td class="px-4 py-2 font-mono text-xs text-on-surface-variant">BOK-28104</td>
+<td class="px-4 py-2 text-on-surface-variant">Oct 15, 2024</td>
+<td class="px-4 py-2 text-on-surface-variant">Meeting Room</td>
+<td class="px-4 py-2 text-on-surface-variant">Full Day</td>
+<td class="px-4 py-2 text-on-surface-variant">$250.00</td>
+<td class="px-4 py-2 text-on-surface-variant">Completed</td>
+</tr>
+<tr class="bg-surface-container-lowest">
+<td class="px-4 py-2 font-mono text-xs text-on-surface-variant">BOK-27552</td>
+<td class="px-4 py-2 text-on-surface-variant">Oct 10, 2024</td>
+<td class="px-4 py-2 text-on-surface-variant">Co-working</td>
+<td class="px-4 py-2 text-on-surface-variant">Full Day</td>
+<td class="px-4 py-2 text-on-surface-variant">$45.00</td>
+<td class="px-4 py-2 text-on-surface-variant">Completed</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- pnlFooter -->
+
+<!-- Decorative Accent Line -->
+
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', function() {
+                const clientName = this.cells[1] ? this.cells[1].innerText : "";
+                const clientID = this.cells[0] ? this.cells[0].innerText : "";
+                
+                if (clientName && clientID) {
+                    document.getElementById('lblStatus').innerText = `Status: Editing Client ${clientName} (${clientID})`;
+                    
+                    // Flash effect for feedback
+                    const statusEl = document.getElementById('lblStatus');
+                    statusEl.style.transition = 'color 0.2s';
+                    statusEl.style.color = '#F5821F';
+                    setTimeout(() => {
+                        statusEl.style.color = '';
+                    }, 500);
+                }
+            });
+        });
+
+        // Search trigger
+        document.getElementById('btnSearch').addEventListener('click', () => {
+            const query = document.getElementById('txtSearch').value;
+            if (query) {
+                document.getElementById('lblStatus').innerText = `Status: Filtered for "${query}" - 2 results found.`;
+            } else {
+                document.getElementById('lblStatus').innerText = `Status: Ready. Showing all clients.`;
+            }
+        });
+    </script>
+
+<footer id="pnlFooter" class="h-[60px] bg-surface-container-high border-t border-outline-variant px-inner-margin flex items-center justify-between shrink-0">
+    <div id="lblStatus" class="text-sm text-on-surface-variant font-status-caption">
+        Status: Ready
+    </div>
+    <div class="flex gap-component-gap">
+        <button id="btnClear" class="btn-fixed bg-surface-container-lowest text-on-surface border border-outline-variant rounded-lg hover:bg-surface-variant transition-colors font-bold">
+            Clear
+        </button>
+        <button id="btnArchive" class="btn-fixed bg-surface-container-lowest text-error border border-error rounded-lg hover:bg-error-container transition-colors font-bold">
+            Archive
+        </button>
+        <button id="btnUpdate" class="btn-fixed bg-secondary-container text-on-secondary-container rounded-lg hover:opacity-90 transition-colors font-bold">
+            Update
+        </button>
+        <button id="btnSave" class="btn-fixed bg-primary-container text-white rounded-lg hover:bg-primary transition-colors font-bold">
+            Save
+        </button>
+    </div>
+</footer>
+</body></html>
