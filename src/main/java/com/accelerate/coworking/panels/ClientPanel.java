@@ -10,7 +10,6 @@ public class ClientPanel extends javax.swing.JPanel {
         this.mainFrame = mainFrame;
         initComponents();
     }
-
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -29,7 +28,7 @@ public class ClientPanel extends javax.swing.JPanel {
 
     // Called by MainJframe every time this panel's card is shown.
     // TODO: re-query the database here once this panel's real logic is built.
-    public void refreshData() {
+    public void refreshData() { 
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
