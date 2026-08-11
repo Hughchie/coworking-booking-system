@@ -12,38 +12,33 @@ The system is operated by authorized staff; clients do not directly log into the
 
 The application provides staff with functions for client management, room availability, booking creation/update/cancellation/confirmation, Wi-Fi credential generation and tracking, schedules, and reports.
 
-```
-START
-  │
-  ▼
-Staff Login
-  │
-  ▼
-Validate Credentials
-  │
-  ├── Invalid ──► Display Error ──► Login Again
-  │
-  ▼
-Identify Staff Role
-  │
-  ▼
-Open Dashboard
-  │
-  ├───────────────┬────────────────┬─────────────────┐
-  ▼               ▼                ▼                 ▼
-Clients        Bookings        Wi-Fi Access       Reports
-  │               │                │                 │
-  ▼               ▼                ▼                 ▼
-Manage          Manage          Generate/         View/
-Clients         Bookings        Monitor Access    Generate
-  │               │                │                 │
-  └───────────────┴────────────────┴─────────────────┘
-                          │
-                          ▼
-                       Logout
-                          │
-                          ▼
-                         END
+```mermaid
+flowchart TD
+    A([Start]) --> B[Staff Login]
+    B --> C{Valid Credentials?}
+
+    C -- No --> D[Display Login Error]
+    D --> B
+
+    C -- Yes --> E[Identify Staff Role]
+    E --> F[Open Dashboard]
+
+    F --> G{Select Module}
+
+    G --> H[Client Management]
+    G --> I[Room Management]
+    G --> J[Booking Management]
+    G --> K[Wi-Fi Access]
+    G --> L[Reports]
+
+    H --> F
+    I --> F
+    J --> F
+    K --> F
+    L --> F
+
+    F --> M[Logout]
+    M --> N([End])
 ```
 
 ## 3. Staff Login Flow
@@ -56,58 +51,48 @@ Clients         Bookings        Monitor Access    Generate
 - System creates an authenticated session.
 - Dashboard opens according to the user's permissions.
 
-```
-START
-  │
-  ▼
-Enter Username & Password
-  │
-  ▼
-Validate Credentials
-  │
-  ├── Invalid / Inactive
-  │        │
-  │        ▼
-  │    Display Error
-  │        │
-  │        └────► Login Again
-  │
-  ▼
-Identify Staff Role
-  │
-  ▼
-Create Authenticated Session
-  │
-  ▼
-Open Dashboard
+```mermaid
+flowchart TD
+    A([Start]) --> B[Enter Username and Password]
+    B --> C[Submit Login]
+    C --> D{Credentials Valid?}
+
+    D -- No --> E[Display Error Message]
+    E --> B
+
+    D -- Yes --> F{Staff Account Active?}
+
+    F -- No --> G[Display Account Inactive Message]
+    G --> B
+
+    F -- Yes --> H[Authenticate Staff]
+    H --> I[Create User Session]
+    I --> J[Load Dashboard]
+    J --> K([End])
 ```
 
 ## 4. Client Registration flow
 
 The staff enters the client's name, contact information, and company/organization information. The system validates the required information before creating the client record.
 
-```
-START
-  │
-  ▼
-Open Client Management
-  │
-  ▼
-Enter Client Information
-  │
-  ▼
-Validate Required Information
-  │
-  ├── Invalid ──► Display Error
-  │
-  ▼
-Create Client Record
-  │
-  ▼
-Client Available for Booking
-  │
-  ▼
-END
+```mermaid
+flowchart TD
+    A([Start]) --> B[Open Client Management]
+    B --> C[Enter Client Information]
+    C --> D{Required Information Complete?}
+
+    D -- No --> E[Display Validation Error]
+    E --> C
+
+    D -- Yes --> F[Validate Client Information]
+    F --> G{Information Valid?}
+
+    G -- No --> H[Display Error]
+    H --> C
+
+    G -- Yes --> I[Save Client Record]
+    I --> J[Display Registration Success]
+    J --> K([End])
 ```
 
 ## 5. Room Booking Process
@@ -233,7 +218,7 @@ flowchart TD
 
 ### 5.4 Booking Process Description
 
-1. Authorized staff opens the Booking module.  
+1. Authorized staff opens the Booking module.
 2. Staff selects an existing registered client.
 3. If the client is not yet registered, staff creates a client record first.
 4. Staff selects the room, booking date, start time, end time, and number of participants.
@@ -261,65 +246,70 @@ The system must ensure:
 
 This is important because the three-hour automatic validity is one of the core system rules.
 
+```mermaid
+flowchart TD
+    A([Start]) --> B[Open Wi-Fi Access Module]
+    B --> C[Select Registered Client]
+    C --> D{Confirmed Booking Selected?}
+
+    D -- Yes --> E[Validate Booking]
+    D -- No --> F[Validate Client Eligibility]
+
+    E --> G{Booking Valid and Belongs to Client?}
+    G -- No --> H[Display Booking Error]
+    H --> C
+
+    G -- Yes --> I[Generate Temporary Wi-Fi Credential]
+
+    F --> I
+
+    I --> J[Record Activation Time]
+    J --> K[Set Expiration to 3 Hours]
+    K --> L[Set Status to Active]
+    L --> M[Display Wi-Fi Credentials]
+    M --> N[Monitor Access]
+    N --> O([End])
 ```
-START
-  │
-  ▼
-Open Wi-Fi Access Module
-  │
-  ▼
-Select Registered Client
-        OR
-Select Confirmed Booking
-  │
-  ▼
-Check Client / Booking Eligibility
-  │
-  ├── Not Eligible
-  │        │
-  │        ▼
-  │    Display Error
-  │
-  ▼
-Generate Temporary Wi-Fi Credential
-  │
-  ▼
-Record Activation Time
-  │
-  ▼
-Set Expiration = Activation + 3 Hours
-  │
-  ▼
-Status = ACTIVE
-  │
-  ▼
-Monitor Session
-  │
-  ▼
-Three Hours Reached?
-  │
-  ├── NO ─────► Remain ACTIVE
-  │
-  ▼ YES
-Status = EXPIRED
-  │
-  ▼
-Credential No Longer Usable
-  │
-  ▼
-Store Session History
-  │
-  ├── Renewal Requested?
-  │          │
-  │          ▼
-  │     Authorized Staff
-  │          │
-  │          ▼
-  │     New Session /
-  │     Approved Extension
-  │
-  ▼
-END
+
+### 6.1 Automatic Wi-Fi expiration flow
+
+```mermaid
+flowchart TD
+    A([Wi-Fi Credential Active]) --> B[System Checks Current Time]
+    B --> C{Expiration Time Reached?}
+
+    C -- No --> D[Keep Status Active]
+    D --> B
+
+    C -- Yes --> E[Change Status to Expired]
+    E --> F[Credential Becomes Unusable]
+    F --> G[Keep Session in Access History]
+    G --> H([End])
+```
+
+### 6.2 Wi-Fi Renewal / Extension Flow
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Staff Opens Wi-Fi Access Records]
+    B --> C[Select Existing Access Record]
+    C --> D{Renewal Authorized?}
+
+    D -- No --> E[Display Authorization Error]
+    E --> F([End])
+
+    D -- Yes --> G[Validate Client]
+    G --> H{Client Eligible?}
+
+    H -- No --> I[Display Validation Error]
+    I --> F
+
+    H -- Yes --> J[Create New Wi-Fi Session / Extension]
+    J --> K[Set New Expiration]
+    K --> L[Record Responsible Staff]
+    L --> M[Keep Previous Session in History]
+    M --> N[Display Updated Access Record]
+    N --> F
 ```
 
 The documented process specifically states that the activation time is recorded and expiration is automatically set three hours after activation. Once expired, the credential is marked expired/inactive.
@@ -328,53 +318,39 @@ The documented process specifically states that the activation time is recorded 
 
 This identifies booking summaries, room-utilization reports, client booking history, active/expired Wi-Fi lists, and daily/monthly usage reports.
 
-```
-START
-  │
-  ▼
-Staff Opens Reports
-  │
-  ▼
-Select Report Type
-  │
-  ├── Booking Summary
-  ├── Room Utilization
-  ├── Client Booking History
-  ├── Active Wi-Fi Access
-  ├── Expired Wi-Fi Access
-  └── Daily / Monthly Usage
-           │
-           ▼
-     Retrieve Database Data
-           │
-           ▼
-       Generate Report
-           │
-           ▼
-       Display Results
-           │
-           ▼
-          END
+```mermaid
+flowchart TD
+    A([Start]) --> B[Open Reports Module]
+    B --> C[Select Report Type]
+
+    C --> D[Booking Summary]
+    C --> E[Room Utilization]
+    C --> F[Client Booking History]
+    C --> G[Wi-Fi Access Report]
+    C --> H[Daily / Monthly Usage]
+
+    D --> I[Retrieve Database Records]
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+
+    I --> J[Process and Summarize Data]
+    J --> K[Display Report]
+    K --> L([End])
 ```
 
 ## 8. Logout Flow
 
 After logout, protected functions require the staff member to authenticate again.
 
-```
-START
-  │
-  ▼
-Staff Selects Logout
-  │
-  ▼
-End Authenticated Session
-  │
-  ▼
-Return to Login Screen
-  │
-  ▼
-END
+```mermaid
+flowchart TD
+    A([Start]) --> B[Staff Selects Logout]
+    B --> C[End Current User Session]
+    C --> D[Clear Session Information]
+    D --> E[Return to Login Screen]
+    E --> F([End])
 ```
 
 ## 9. Summary of Major Processes
