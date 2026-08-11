@@ -112,83 +112,139 @@ END
 
 ## 5. Room Booking Process
 
-This is the main process flow.
+The Room Booking Process allows authorized staff to create and manage reservations for registered clients. The system validates the booking information, checks room capacity, and prevents overlapping bookings before saving the reservation.
 
-```
-START
-  │
-  ▼
-Staff Opens Booking Module
-  │
-  ▼
-Select Existing Client
-  │
-  ├── Client Not Registered
-  │        │
-  │        ▼
-  │   Register Client
-  │
-  ▼
-Select Room
-  │
-  ▼
-Enter Booking Date
-  │
-  ▼
-Enter Start & End Time
-  │
-  ▼
-Enter Participant Count
-  │
-  ▼
-Validate Required Information
-  │
-  ├── Invalid ──► Display Error
-  │
-  ▼
-Check Room Capacity
-  │
-  ├── Capacity Insufficient
-  │        │
-  │        ▼
-  │   Select Another Room
-  │
-  ▼
-Check Booking Conflict
-  │
-  ├── Conflict Found
-  │        │
-  │        ▼
-  │   Select Another Room/Time
-  │
-  ▼
-Save Booking
-  │
-  ▼
-Booking Created
-  │
-  ├───────────────┐
-  ▼               ▼
-Confirm         Modify
-  │               │
-  ▼               ▼
-Confirmed       Updated
-  │
-  ├───────────────┐
-  ▼               ▼
-Cancel          Complete
-  │               │
-  ▼               ▼
-Cancelled       Completed
-  │
-  ▼
-View Schedule / Reports
-  │
-  ▼
-END
+### 5.1 Booking Process Flow
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Staff opens Booking Module]
+
+    B --> C{Client registered?}
+
+    C -- No --> D[Register Client]
+    D --> E[Select Client]
+
+    C -- Yes --> E[Select Client]
+
+    E --> F[Select Room]
+    F --> G[Enter Booking Date]
+    G --> H[Enter Start Time and End Time]
+    H --> I[Enter Number of Participants]
+
+    I --> J{Required information complete?}
+
+    J -- No --> K[Display validation error]
+    K --> E
+
+    J -- Yes --> L{Room capacity sufficient?}
+
+    L -- No --> M[Select another room]
+    M --> F
+
+    L -- Yes --> N{Booking conflict?}
+
+    N -- Yes --> O[Select another room or schedule]
+    O --> F
+
+    N -- No --> P[Save Booking]
+
+    P --> Q[Booking Created]
+
+    Q --> R{Staff action}
+
+    R -- Confirm --> S[Set Status to Confirmed]
+    R -- Modify --> T[Update Booking Details]
+    R -- Cancel --> U[Set Status to Cancelled]
+    R -- Complete --> V[Set Status to Completed]
+    R -- No action --> W[Keep Current Status]
+
+    S --> X[Update Booking Record]
+    T --> X
+    U --> X
+    V --> X
+    W --> X
+
+    X --> Y[Display Updated Booking]
+    Y --> Z([End])
 ```
 
-This follows the documented process: required details are checked, room capacity is validated, overlapping bookings are checked, and a valid booking is saved. Staff can subsequently confirm, update, or cancel the booking, while cancelled bookings remain stored for audit purposes.
+### 5.2 Booking Validation Flow
+
+The system performs validation before a booking is saved.
+
+```mermaid
+flowchart TD
+    A([Booking Details Submitted]) --> B{Client exists?}
+
+    B -- No --> C[Display Client Error]
+    C --> A
+
+    B -- Yes --> D{Required fields complete?}
+
+    D -- No --> E[Display Validation Error]
+    E --> A
+
+    D -- Yes --> F{Participants within room capacity?}
+
+    F -- No --> G[Display Capacity Error]
+    G --> A
+
+    F -- Yes --> H{Existing booking overlaps?}
+
+    H -- Yes --> I[Display Booking Conflict]
+    I --> A
+
+    H -- No --> J[Save Booking]
+
+    J --> K[Record Responsible Staff]
+    K --> L[Display Successful Booking]
+    L --> M([End])
+```
+
+### 5.3 Booking Status Flow
+
+After a booking is created, authorized staff can manage its status.
+
+```mermaid
+flowchart TD
+    A([Booking Created]) --> B[Pending]
+
+    B --> C{Staff Action}
+
+    C -- Confirm --> D[Confirmed]
+    C -- Modify --> E[Update Booking]
+    E --> B
+
+    C -- Cancel --> F[Cancelled]
+    C -- Complete --> G[Completed]
+    C -- No Action --> B
+
+    D --> H{Booking Action}
+
+    H -- Modify --> E
+    H -- Cancel --> F
+    H -- Complete --> G
+    H -- No Action --> D
+
+    F --> I([End])
+    G --> I
+```
+
+### 5.4 Booking Process Description
+
+1. Authorized staff opens the Booking module.  
+2. Staff selects an existing registered client.
+3. If the client is not yet registered, staff creates a client record first.
+4. Staff selects the room, booking date, start time, end time, and number of participants.
+5. The system validates that all required information is complete.
+6. The system checks whether the number of participants is within the room's capacity.
+7. The system checks for an existing booking that overlaps the selected room and schedule.
+8. If a conflict exists, staff must select another room or schedule.
+9. If all validations pass, the system saves the booking.
+10. The system records the staff member responsible for creating the booking.
+11. The booking can subsequently be confirmed, modified, cancelled, or completed.
+12. Cancelled bookings remain stored rather than being deleted.
 
 ### Booking validation rules
 
