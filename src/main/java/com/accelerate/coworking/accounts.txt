@@ -1,0 +1,4 @@
+admin       / admin123
+frontdesk   / staff123
+booking     / staff123
+personnel   / staff123

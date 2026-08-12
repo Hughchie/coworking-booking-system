@@ -1,21 +1,18 @@
 package com.accelerate.coworking;
 
-/**
- * Shared card-name constants used by MainJFrame (to register/show cards)
- * and SidebarPanel (to know which name to request). Keeping these in one
- * place avoids two separate copies of the same strings drifting apart.
- */
+/** CardLayout identifiers shared by the application shell and panels. */
 public final class AppConstants {
+
+    public static final String CARD_LOGIN = "login";
+    public static final String CARD_HOME = "home";
+    public static final String CARD_CLIENT = "client";
+    public static final String CARD_ROOM = "room";
+    public static final String CARD_NEW_BOOKING = "new";
+    public static final String CARD_BOOKING_LIST = "bookings";
+    public static final String CARD_WIFI = "wifi";
+    public static final String CARD_REPORTS = "reports";
+    public static final String CARD_STAFF_ACCOUNTS = "staffAccounts";
 
     private AppConstants() {
     }
-
-    public static final String CARD_LOGIN = "LOGIN";
-    public static final String CARD_HOME = "HOME";
-    public static final String CARD_CLIENT = "CLIENT";
-    public static final String CARD_ROOM = "ROOM";
-    public static final String CARD_NEW_BOOKING = "NEW_BOOKING";
-    public static final String CARD_BOOKING_LIST = "BOOKING_LIST";
-    public static final String CARD_WIFI = "WIFI";
-    public static final String CARD_REPORTS = "REPORTS";
 }

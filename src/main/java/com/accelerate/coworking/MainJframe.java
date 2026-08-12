@@ -1,32 +1,39 @@
 package com.accelerate.coworking;
 
-import com.accelerate.coworking.panels.SidebarPanel;
-import com.accelerate.coworking.panels.FooterPanel;
-import com.accelerate.coworking.panels.LoginPanel;
-import com.accelerate.coworking.panels.HomePanel;
-import com.accelerate.coworking.panels.ClientPanel;
-import com.accelerate.coworking.panels.RoomPanel;
-import com.accelerate.coworking.panels.NewBookingPanel;
 import com.accelerate.coworking.panels.BookingListPanel;
-import com.accelerate.coworking.panels.WifiAccessPanel;
+import com.accelerate.coworking.panels.ClientPanel;
+import com.accelerate.coworking.panels.FooterPanel;
+import com.accelerate.coworking.panels.HeaderPanel;
+import com.accelerate.coworking.panels.HomePanel;
+import com.accelerate.coworking.panels.LoginPanel;
+import com.accelerate.coworking.panels.NewBookingPanel;
 import com.accelerate.coworking.panels.ReportsPanel;
-
-import javax.swing.*;
-import java.awt.*;
+import com.accelerate.coworking.panels.RoomPanel;
+import com.accelerate.coworking.panels.SidebarPanel;
+import com.accelerate.coworking.panels.StaffAccountsPanel;
+import com.accelerate.coworking.panels.WifiAccessPanel;
+import com.accelerate.coworking.security.RolePermissions;
+import com.accelerate.coworking.ui.AppTheme;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Dimension;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 public class MainJframe extends JFrame {
 
-    // ----- Shared session state (FR-6, MainJFrame_Requirements.md) -----
     private int currentUserId = -1;
-    private String currentUserRole = null;
+    private String currentUserName;
+    private String currentUserRole;
 
-    // ----- Layout containers -----
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel contentPanel = new JPanel(cardLayout);
+    private final HeaderPanel headerPanel1 = new HeaderPanel();
     private final SidebarPanel sidebarPanel1 = new SidebarPanel();
     private final FooterPanel footerPanel1 = new FooterPanel();
 
-    // ----- Panel instances (created once, reused across navigation) -----
     private final LoginPanel loginPanel;
     private final HomePanel homePanel;
     private final ClientPanel clientPanel;
@@ -35,17 +42,16 @@ public class MainJframe extends JFrame {
     private final BookingListPanel bookingListPanel;
     private final WifiAccessPanel wifiAccessPanel;
     private final ReportsPanel reportsPanel;
+    private final StaffAccountsPanel staffAccountsPanel;
 
     public MainJframe() {
-        setTitle("Co-Working Space Booking & Wi-Fi Access Management System");
+        setTitle("Co-Working Space Booking and Wi-Fi Access Management System");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1100, 700);
+        setMinimumSize(new Dimension(1100, 700));
+        setSize(1280, 800);
         setLocationRelativeTo(null);
+        setResizable(true);
 
-        // NOTE: panel constructors below assume the updated signature
-        // YourPanel(MainJframe mainFrame) — see Requirements docs (§2 in
-        // UI_Requirements_and_Regulations.md). Panels must be retrofitted
-        // to accept this parameter before this file will compile.
         loginPanel = new LoginPanel(this);
         homePanel = new HomePanel(this);
         clientPanel = new ClientPanel(this);
@@ -54,32 +60,12 @@ public class MainJframe extends JFrame {
         bookingListPanel = new BookingListPanel(this);
         wifiAccessPanel = new WifiAccessPanel(this);
         reportsPanel = new ReportsPanel(this);
+        staffAccountsPanel = new StaffAccountsPanel(this);
 
         buildContentPanel();
-
-        // SidebarPanel needs a reference back to this frame to delegate
-        // navigation/logout clicks (SidebarPanel_Requirements.md FR-2, FR-3).
-        sidebarPanel1.setMainFrame(this);
-
-        setLayout(new BorderLayout());
-        add(sidebarPanel1, BorderLayout.WEST);
-
-        // The footer (per code.html mockup) is `position: fixed; left:
-        // sidebar-width` — it spans from the sidebar's right edge to the
-        // window's right edge, NOT the full window width. Wrapping
-        // contentPanel + footerPanel1 together and docking that combo in
-        // CENTER (next to the WEST sidebar) reproduces that: the footer
-        // only stretches across the area beside the sidebar, and the
-        // sidebar remains full height, unaffected by the footer's height.
-        JPanel rightSide = new JPanel(new BorderLayout());
-        rightSide.add(contentPanel, BorderLayout.CENTER);
-        rightSide.add(footerPanel1, BorderLayout.SOUTH);
-        add(rightSide, BorderLayout.CENTER);
-
-        // Sidebar is hidden until login succeeds (FR-2, FR-5 on SidebarPanel)
-        sidebarPanel1.setVisible(true);
-
-        // App always starts on the login card
+        wireSharedShell();
+        buildFrameLayout();
+        showLoggedOutShell();
         cardLayout.show(contentPanel, AppConstants.CARD_LOGIN);
     }
 
@@ -92,23 +78,52 @@ public class MainJframe extends JFrame {
         contentPanel.add(bookingListPanel, AppConstants.CARD_BOOKING_LIST);
         contentPanel.add(wifiAccessPanel, AppConstants.CARD_WIFI);
         contentPanel.add(reportsPanel, AppConstants.CARD_REPORTS);
+        contentPanel.add(staffAccountsPanel, AppConstants.CARD_STAFF_ACCOUNTS);
     }
 
-    // =====================================================================
-    // Navigation — this is the method SidebarPanel calls on every button
-    // click (SidebarPanel_Requirements.md FR-2).
-    // =====================================================================
+    private void wireSharedShell() {
+        headerPanel1.setMainFrame(this);
+        sidebarPanel1.setMainFrame(this);
+    }
+
+    private void buildFrameLayout() {
+        setLayout(new BorderLayout());
+        add(headerPanel1, BorderLayout.NORTH);
+
+        JPanel bodyPanel = new JPanel(new BorderLayout());
+        bodyPanel.add(sidebarPanel1, BorderLayout.WEST);
+
+        JPanel rightSide = new JPanel(new BorderLayout());
+        rightSide.add(contentPanel, BorderLayout.CENTER);
+        rightSide.add(footerPanel1, BorderLayout.SOUTH);
+
+        bodyPanel.add(rightSide, BorderLayout.CENTER);
+        add(bodyPanel, BorderLayout.CENTER);
+    }
 
     public void showCard(String cardName) {
+        if (!RolePermissions.canAccessCard(currentUserRole, cardName)) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Your staff role is not authorized to open this module.",
+                    "Access Denied",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
         try {
             cardLayout.show(contentPanel, cardName);
             sidebarPanel1.setActiveCard(cardName);
             refreshCurrentCard(cardName);
-        } catch (Exception e) {
-            e.printStackTrace();
-            JOptionPane.showMessageDialog(this,
+        } catch (Exception exception) {
+            exception.printStackTrace();
+            JOptionPane.showMessageDialog(
+                    this,
                     "Something went wrong loading this screen.",
-                    "Navigation Error", JOptionPane.ERROR_MESSAGE);
+                    "Navigation Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 
@@ -121,71 +136,93 @@ public class MainJframe extends JFrame {
             case AppConstants.CARD_BOOKING_LIST -> bookingListPanel.refreshData();
             case AppConstants.CARD_WIFI -> wifiAccessPanel.refreshData();
             case AppConstants.CARD_REPORTS -> reportsPanel.refreshData();
-            default -> { /* CARD_LOGIN has no refreshData — no session yet */ }
+            case AppConstants.CARD_STAFF_ACCOUNTS -> staffAccountsPanel.refreshData();
+            case AppConstants.CARD_LOGIN -> loginPanel.refreshData();
+            default -> {
+            }
         }
     }
 
-    /**
-     * Cross-panel routing example (FR-7 in MainJFrame_Requirements.md):
-     * jump straight to Wi-Fi Access for a specific booking, without
-     * BookingListPanel and WifiAccessPanel referencing each other directly.
-     *
-     * NOTE: WifiAccessPanel.loadForBooking(int) does not exist yet — add it
-     * when that panel's real logic is implemented.
-     */
     public void goToWifiAccess(int bookingId) {
+        if (!RolePermissions.canAccessCard(
+                currentUserRole,
+                AppConstants.CARD_WIFI
+        )) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Your staff role is not authorized to manage Wi-Fi access.",
+                    "Access Denied",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
         wifiAccessPanel.loadForBooking(bookingId);
         showCard(AppConstants.CARD_WIFI);
     }
 
-    // =====================================================================
-    // Session lifecycle — these are the methods SidebarPanel's Logout
-    // button calls, and what LoginPanel calls on successful authentication.
-    // =====================================================================
+    public void onLoginSuccess(
+            int userId,
+            String fullName,
+            String role
+    ) {
+        currentUserId = userId;
+        currentUserName = fullName;
+        currentUserRole = role;
 
-    /**
-     * Called by LoginPanel after successful authentication.
-     */
-    public void onLoginSuccess(int userId, String role) {
-        this.currentUserId = userId;
-        this.currentUserRole = role;
+        sidebarPanel1.setCurrentUser(fullName, role);
+        sidebarPanel1.applyRolePermissions(role);
 
-        boolean isAdmin = "ADMIN".equalsIgnoreCase(role);
-        sidebarPanel1.setRoomsButtonVisible(isAdmin);
-
-        sidebarPanel1.setVisible(true);
+        showLoggedInShell();
         showCard(AppConstants.CARD_HOME);
     }
 
     /**
-     * Called directly by SidebarPanel's Logout button
-     * (SidebarPanel_Requirements.md FR-3).
+     * Retained for compatibility with an older LoginPanel signature.
      */
+    public void onLoginSuccess(int userId, String role) {
+        onLoginSuccess(userId, "Staff User", role);
+    }
+
     public void logout() {
         currentUserId = -1;
+        currentUserName = null;
         currentUserRole = null;
-        sidebarPanel1.setVisible(false);
+        sidebarPanel1.clearCurrentUser();
+        showLoggedOutShell();
         showCard(AppConstants.CARD_LOGIN);
+    }
+
+    private void showLoggedInShell() {
+        headerPanel1.setVisible(true);
+        sidebarPanel1.setVisible(true);
+        footerPanel1.setVisible(true);
+        revalidate();
+        repaint();
+    }
+
+    private void showLoggedOutShell() {
+        headerPanel1.setVisible(false);
+        sidebarPanel1.setVisible(false);
+        footerPanel1.setVisible(false);
+        revalidate();
+        repaint();
     }
 
     public int getCurrentUserId() {
         return currentUserId;
     }
 
+    public String getCurrentUserName() {
+        return currentUserName;
+    }
+
     public String getCurrentUserRole() {
         return currentUserRole;
     }
 
-    // =====================================================================
-    // Entry point
-    // =====================================================================
-
     public static void main(String[] args) {
-        try {
-            com.formdev.flatlaf.FlatLightLaf.setup();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        AppTheme.install();
         SwingUtilities.invokeLater(() -> new MainJframe().setVisible(true));
     }
 }
